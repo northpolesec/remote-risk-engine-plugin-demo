@@ -237,7 +237,7 @@ func EvaluateHandler(w http.ResponseWriter, r *http.Request) {
 	if len(signingCerts) == 0 || signingCerts[0].SignedBy != appStoreCertSha256 {
 		authzResp.Decision = apipb.RiskEngineDecision_DECISION_ALLOW
 		authzResp.GoodUntil = timestamppb.New(forever)
-		authzResp.Explanation.Message = "Binary is not not from the app store"
+		authzResp.Explanation.Message = "Binary is not from the App Store"
 		respBody, err := protojson.Marshal(authzResp)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
